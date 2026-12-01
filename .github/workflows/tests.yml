@@ -158,7 +158,9 @@ jobs:
         with:
           go-version: '1.27.x'
       - name: Install Ebiten dependencies
-        run: sudo apt install -y gcc libc6-dev libgl1-mesa-dev libxcursor-dev libxi-dev libxinerama-dev libxrandr-dev libxxf86vm-dev libasound2-dev pkg-config
+        run: |
+          sudo apt-get update
+          sudo apt install -y gcc libc6-dev libgl1-mesa-dev libxcursor-dev libxi-dev libxinerama-dev libxrandr-dev libxxf86vm-dev libasound2-dev pkg-config
       - name: Install dependencies
         run: |
           cd examples/ebitengine
