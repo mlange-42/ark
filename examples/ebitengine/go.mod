@@ -1,6 +1,6 @@
 module github.com/mlange-42/ark/examples/ebitengine
 
-go 1.24.0
+go 1.27.4
 
 require (
 	github.com/hajimehoshi/ebiten/v2 v2.8.8
