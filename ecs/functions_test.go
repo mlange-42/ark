@@ -98,6 +98,17 @@ func TestResourceShortcuts(t *testing.T) {
 	expectNil(t, res3)
 }
 
+func TestDEprecatedFunctions(t *testing.T) {
+	w := NewWorld(1024)
+	id := ComponentID[Position](w)
+	ids := ComponentIDs(w)
+
+	expectSlicesEqual(t, ids, []ID{id})
+
+	info, _ := ComponentInfo(w, id)
+	expectEqual(t, id, info.ID)
+}
+
 func BenchmarkComponentID(b *testing.B) {
 
 	world := NewWorld(1024)
