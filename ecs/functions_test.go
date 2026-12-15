@@ -98,7 +98,7 @@ func TestResourceShortcuts(t *testing.T) {
 	expectNil(t, res3)
 }
 
-func TestDEprecatedFunctions(t *testing.T) {
+func TestDeprecatedFunctions(t *testing.T) {
 	w := NewWorld(1024)
 	id := ComponentID[Position](w)
 	ids := ComponentIDs(w)
