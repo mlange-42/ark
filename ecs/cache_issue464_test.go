@@ -18,15 +18,9 @@ func TestCachedQueryPreselectsRelationTablesIssue464(t *testing.T) {
 	cache := world.storage.getRegisteredFilter(filter.filter.cache)
 	expectEqual(t, 5, len(cache.tables.tables))
 
-	relations := relationSlice{RelIdx(1, targets[2])}.ToRelations(
-		world, &filter.filter.mask, filter.ids, filter.relations[:filter.numRelations], true,
-	)
-	expectEqual(t, 1, len(relations))
-
-	preselected := cachedQueryTables(&world.storage, cache, &filter.filter, relations)
-	expectEqual(t, 1, len(preselected))
-
 	query := filter.Query(RelIdx(1, targets[2]))
+	// The query itself must carry the pre-selected tables (none on the unfixed code).
+	expectEqual(t, 1, len(query.tables))
 	expectEqual(t, 1, query.Count())
 
 	cnt := 0
