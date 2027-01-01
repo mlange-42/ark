@@ -2,10 +2,18 @@ package ecs
 
 import "fmt"
 
+// cachedQueryTables returns tables for a cached query, pre-selecting by relation targets when required.
+func cachedQueryTables(storage *storage, cache *cacheEntry, filter *filter, filterRelations []relationID) []tableID {
+	if len(filterRelations) == len(cache.relations) {
+		return cache.tables.tables
+	}
+	return storage.getCacheTables(filter, filterRelations)
+}
+
 // entityAtCache return the entity at a specific index in a query, for cached queries.
-func entityAtCache(storage *storage, cache *cacheEntry, relations []relationID, index uint32) Entity {
+func entityAtCache(storage *storage, tables []tableID, relations []relationID, index uint32) Entity {
 	count := uint32(0)
-	for _, tableID := range cache.tables.tables {
+	for _, tableID := range tables {
 		table := &storage.tables[tableID]
 		if table.Len() == 0 {
 			continue
@@ -58,9 +66,9 @@ func entityAt(storage *storage, filter *filter, relations []relationID, archetyp
 }
 
 // countQueryCache returns the number of entities in a query, for cached queries.
-func countQueryCache(storage *storage, cache *cacheEntry, relations []relationID) int {
+func countQueryCache(storage *storage, tables []tableID, relations []relationID) int {
 	count := 0
-	for _, tableID := range cache.tables.tables {
+	for _, tableID := range tables {
 		table := &storage.tables[tableID]
 		if table.Len() == 0 {
 			continue

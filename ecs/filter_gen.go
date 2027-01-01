@@ -145,11 +145,17 @@ func (f *Filter0) Query(rel ...Relation) Query0 {
 		rareComp = uint8(state)
 	}
 
+	var cachedTables []tableID
+	if cache != nil && len(relations) != len(cache.relations) {
+		cachedTables = cachedQueryTables(&f.world.storage, cache, &f.filter, relations)
+	}
+
 	return Query0{
 		world:      f.world,
 		filter:     &f.filter,
 		relations:  relations[start:],
 		cache:      cache,
+		tables:     cachedTables,
 		lock:       f.world.lockSafe(),
 		components: f.components,
 		cursor: cursor{
@@ -334,11 +340,17 @@ func (f *Filter1[A]) Query(rel ...Relation) Query1[A] {
 		rareComp = uint8(state)
 	}
 
+	var cachedTables []tableID
+	if cache != nil && len(relations) != len(cache.relations) {
+		cachedTables = cachedQueryTables(&f.world.storage, cache, &f.filter, relations)
+	}
+
 	return Query1[A]{
 		world:      f.world,
 		filter:     &f.filter,
 		relations:  relations[start:],
 		cache:      cache,
+		tables:     cachedTables,
 		lock:       f.world.lockSafe(),
 		components: f.components,
 		cursor: cursor{
@@ -521,11 +533,17 @@ func (f *Filter2[A, B]) Query(rel ...Relation) Query2[A, B] {
 		rareComp = uint8(state)
 	}
 
+	var cachedTables []tableID
+	if cache != nil && len(relations) != len(cache.relations) {
+		cachedTables = cachedQueryTables(&f.world.storage, cache, &f.filter, relations)
+	}
+
 	return Query2[A, B]{
 		world:      f.world,
 		filter:     &f.filter,
 		relations:  relations[start:],
 		cache:      cache,
+		tables:     cachedTables,
 		lock:       f.world.lockSafe(),
 		components: f.components,
 		cursor: cursor{
@@ -715,11 +733,17 @@ func (f *Filter3[A, B, C]) Query(rel ...Relation) Query3[A, B, C] {
 		rareComp = uint8(state)
 	}
 
+	var cachedTables []tableID
+	if cache != nil && len(relations) != len(cache.relations) {
+		cachedTables = cachedQueryTables(&f.world.storage, cache, &f.filter, relations)
+	}
+
 	return Query3[A, B, C]{
 		world:      f.world,
 		filter:     &f.filter,
 		relations:  relations[start:],
 		cache:      cache,
+		tables:     cachedTables,
 		lock:       f.world.lockSafe(),
 		components: f.components,
 		cursor: cursor{
@@ -912,11 +936,17 @@ func (f *Filter4[A, B, C, D]) Query(rel ...Relation) Query4[A, B, C, D] {
 		rareComp = uint8(state)
 	}
 
+	var cachedTables []tableID
+	if cache != nil && len(relations) != len(cache.relations) {
+		cachedTables = cachedQueryTables(&f.world.storage, cache, &f.filter, relations)
+	}
+
 	return Query4[A, B, C, D]{
 		world:      f.world,
 		filter:     &f.filter,
 		relations:  relations[start:],
 		cache:      cache,
+		tables:     cachedTables,
 		lock:       f.world.lockSafe(),
 		components: f.components,
 		cursor: cursor{
@@ -1112,11 +1142,17 @@ func (f *Filter5[A, B, C, D, E]) Query(rel ...Relation) Query5[A, B, C, D, E] {
 		rareComp = uint8(state)
 	}
 
+	var cachedTables []tableID
+	if cache != nil && len(relations) != len(cache.relations) {
+		cachedTables = cachedQueryTables(&f.world.storage, cache, &f.filter, relations)
+	}
+
 	return Query5[A, B, C, D, E]{
 		world:      f.world,
 		filter:     &f.filter,
 		relations:  relations[start:],
 		cache:      cache,
+		tables:     cachedTables,
 		lock:       f.world.lockSafe(),
 		components: f.components,
 		cursor: cursor{
@@ -1315,11 +1351,17 @@ func (f *Filter6[A, B, C, D, E, F]) Query(rel ...Relation) Query6[A, B, C, D, E,
 		rareComp = uint8(state)
 	}
 
+	var cachedTables []tableID
+	if cache != nil && len(relations) != len(cache.relations) {
+		cachedTables = cachedQueryTables(&f.world.storage, cache, &f.filter, relations)
+	}
+
 	return Query6[A, B, C, D, E, F]{
 		world:      f.world,
 		filter:     &f.filter,
 		relations:  relations[start:],
 		cache:      cache,
+		tables:     cachedTables,
 		lock:       f.world.lockSafe(),
 		components: f.components,
 		cursor: cursor{
@@ -1521,11 +1563,17 @@ func (f *Filter7[A, B, C, D, E, F, G]) Query(rel ...Relation) Query7[A, B, C, D,
 		rareComp = uint8(state)
 	}
 
+	var cachedTables []tableID
+	if cache != nil && len(relations) != len(cache.relations) {
+		cachedTables = cachedQueryTables(&f.world.storage, cache, &f.filter, relations)
+	}
+
 	return Query7[A, B, C, D, E, F, G]{
 		world:      f.world,
 		filter:     &f.filter,
 		relations:  relations[start:],
 		cache:      cache,
+		tables:     cachedTables,
 		lock:       f.world.lockSafe(),
 		components: f.components,
 		cursor: cursor{
@@ -1730,11 +1778,17 @@ func (f *Filter8[A, B, C, D, E, F, G, H]) Query(rel ...Relation) Query8[A, B, C,
 		rareComp = uint8(state)
 	}
 
+	var cachedTables []tableID
+	if cache != nil && len(relations) != len(cache.relations) {
+		cachedTables = cachedQueryTables(&f.world.storage, cache, &f.filter, relations)
+	}
+
 	return Query8[A, B, C, D, E, F, G, H]{
 		world:      f.world,
 		filter:     &f.filter,
 		relations:  relations[start:],
 		cache:      cache,
+		tables:     cachedTables,
 		lock:       f.world.lockSafe(),
 		components: f.components,
 		cursor: cursor{

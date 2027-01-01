@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Performance
+
+- Pre-selects matching relation tables for cached filters when relation targets are specified during query creation (#464)
+
 ## [[v0.8.4]](https://github.com/mlange-42/ark/compare/v0.8.3...v0.8.4)
 
 ### Performance

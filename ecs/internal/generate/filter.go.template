@@ -167,11 +167,17 @@ func (f *Filter{{.}}{{$genericsShort}}) Query(rel ...Relation) Query{{.}}{{$gene
 		rareComp = uint8(state)
 	}
 
+	var cachedTables []tableID
+	if cache != nil && len(relations) != len(cache.relations) {
+		cachedTables = cachedQueryTables(&f.world.storage, cache, &f.filter, relations)
+	}
+
 	return Query{{.}}{{$genericsShort}}{
 		world:      f.world,
 		filter:     &f.filter,
 		relations:  relations[start:],
 		cache:      cache,
+		tables:     cachedTables,
 		lock:       f.world.lockSafe(),
 		components: f.components,
 		cursor: cursor{
