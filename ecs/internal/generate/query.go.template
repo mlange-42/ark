@@ -86,7 +86,11 @@ func (q *Query{{.}}{{$genericsShort}}) Count() int {
 		return countQuery(&q.world.storage, q.filter, q.relations, q.world.storage.allArchetypes)
 		{{- end}}
 	}
-	return countQueryCache(&q.world.storage, q.cache, q.relations)
+	tables := q.cache.tables.tables
+	if q.tables != nil {
+		tables = q.tables
+	}
+	return countQueryCache(&q.world.storage, tables, q.relations)
 }
 
 // EntityAt returns the entity at a given index.
@@ -113,7 +117,11 @@ func (q *Query{{.}}{{$genericsShort}}) EntityAt(index int) Entity {
 		return entityAt(&q.world.storage, q.filter, q.relations, q.world.storage.allArchetypes, uint32(index))
 		{{- end}}
 	}
-	return entityAtCache(&q.world.storage, q.cache, q.relations, uint32(index))
+	tables := q.cache.tables.tables
+	if q.tables != nil {
+		tables = q.tables
+	}
+	return entityAtCache(&q.world.storage, tables, q.relations, uint32(index))
 }
 
 // Close closes the Query and unlocks the world.
@@ -139,7 +147,11 @@ func (q *Query{{.}}{{$genericsShort}}) Close() {
 
 func (q *Query{{.}}{{$genericsShort}}) nextTableOrArchetype() bool {
 	if q.cache != nil {
-		return q.nextTable(q.cache.tables.tables)
+		tables := q.cache.tables.tables
+		if q.tables != nil {
+			tables = q.tables
+		}
+		return q.nextTable(tables)
 	}
 	if q.cursor.archetype >= 0 && q.nextTable(q.tables) {
 		return true
