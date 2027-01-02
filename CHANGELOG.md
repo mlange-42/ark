@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Bugfixes
+
+- Panics when creating a filter or mapper with multiple type parameters that resolve to the same component type (e.g. type aliases), instead of producing confusing query behavior (#512)
+
 ## [[v0.8.4]](https://github.com/mlange-42/ark/compare/v0.8.3...v0.8.4)
 
 ### Performance
