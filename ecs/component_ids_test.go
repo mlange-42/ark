@@ -1,6 +1,9 @@
 package ecs
 
-import "testing"
+import (
+	"reflect"
+	"testing"
+)
 
 type vector2 struct {
 	X, Y float64
@@ -27,4 +30,10 @@ func TestDefinedTypesAreDistinctComponentsIssue512(t *testing.T) {
 	world := NewWorld()
 	_ = NewFilter2[Position, Velocity](world)
 	_ = NewMap2[Position, Velocity](world)
+}
+
+func TestPanicIfDuplicateComponentIDsLengthMismatch(t *testing.T) {
+	expectPanicsWithValue(t, "ecs: internal error: type and ID length mismatch", func() {
+		panicIfDuplicateComponentIDs([]reflect.Type{reflect.TypeOf(vector2{})}, nil)
+	})
 }
