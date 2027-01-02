@@ -15,7 +15,7 @@ func panicIfDuplicateComponentIDs(types []reflect.Type, ids []ID) {
 	for i, id := range ids {
 		if seen.Get(id.id) {
 			prev := types[i]
-			for j := 0; j < i; j++ {
+			for j := range i {
 				if ids[j] == id {
 					prev = types[j]
 					break
